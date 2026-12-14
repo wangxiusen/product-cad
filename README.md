@@ -1,6 +1,6 @@
 # Product CAD · 从一张产品图到分件实体
 
-让能执行本地脚本的 AI 助手用 **Blender 核对外观**、用 **FreeCAD 建立可修改的零件**，再检查交给 SOLIDWORKS 的 STEP。你可以先看外观，确认后再转工程，也可以只做一个零件。
+让能执行本地脚本的 AI 助手用 **Blender 核对外观**、用 **FreeCAD 建立可修改的零件**，再检查交给 SOLIDWORKS 的 STEP。从效果图转 CAD 时，助手默认会把外观、关键尺寸和分件建议放在一起，等你确认后再建实体。
 
 [下载技能包](https://github.com/wangxiusen/product-cad/releases/latest/download/product-cad.zip)　·　[下载 ChatGPT 插件包](https://github.com/wangxiusen/product-cad/releases/latest/download/product-cad-chatgpt.zip)　·　[查看提示词](skills/product-cad/references/prompts.md)　·　[查看发布记录](https://github.com/wangxiusen/product-cad/releases)
 
@@ -54,8 +54,10 @@ gh skill install wangxiusen/product-cad product-cad --agent codex --scope user
 ## 换成自己的产品图
 
 1. 上传主图，若有实测尺寸，注明左右、前后、上下及是否包含突出物。
-2. 发送“按主图还原外观。先用同一个 Blender 模型出原角度、侧面、顶部和灰模。圈出推定部位，等我确认。”
-3. 确认后发送“按装配关系拆件。共用已确认的轮廓和尺寸，做 FreeCAD 源文件和 STEP。检查干涉，试改关键参数，并附图纸和易看的预览。”
+2. 发送“按主图还原外观。用同一个 Blender 模型出原角度、侧面、顶部和灰模。标明估算尺寸和推定部位，给出分件建议。确认后做 FreeCAD 源文件、STEP 和图纸。”
+3. 看完后可以回复“按 V2 转 CAD”，也可以说“只改顶部弧度，保留其他部分，给我同角度前后对比”。有多个方案时，请注明选哪版。
+
+只需要 CAD 时，可直接指定已有模型或图纸。希望助手自行完成全部步骤时，可明确说“本次全程由你自检，效果图完成后直接转 CAD，无需等我确认”。
 
 脚本提供一个可运行的把手示例和通用 STEP 检查工具。其他产品由助手依照图片与约束另写建模脚本。单张图无法唯一确定背面、内部结构或制造公差。需要原生 SOLIDWORKS 特征树时，请单独约定重建和实机验证。STEP 交付不代表已完成开模评审。
 
