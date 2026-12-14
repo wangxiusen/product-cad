@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+dist/
+*.blend*
+*.FCStd*
+*.FCBak
+*.step
+*.stp
+*.dxf
+*.glb
+.env*
