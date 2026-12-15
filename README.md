@@ -2,7 +2,41 @@
 
 用一个 `product-cad` 入口完成产品设计、参考图复刻、Blender 建模、CAD 实体与开模前评审。可以从文字开始，也可以拿一张图、现有模型或上次通过的版本继续。目标明确时直达所需模块，目标不清时由助手推荐。
 
-[多平台安装指南](INSTALL.md) · [查看可复制的提示词](skills/product-cad/references/prompts.md) · [主技能](skills/product-cad/SKILL.md) · [版本与下载](https://github.com/wangxiusen/product-cad/releases)
+## 一键在线安装
+
+**推荐直接复制这段话给 AI。** 在支持联网、执行命令和写入用户目录的 Cursor、Claude Code 或 Codex 中发送即可。无需手动下载或解压。
+
+```text
+请从 https://github.com/wangxiusen/product-cad 在线安装或升级 product-cad。
+自动识别当前 AI 客户端，只安装到它的用户级技能目录。
+同版只核验。旧版先备份到技能目录外，再原位升级到最新正式版，验证失败就恢复。
+遇到本地改动、版本锁定、来源不明或多份副本时先停下说明，不要覆盖或降级。
+完成后告诉我客户端、安装路径、版本和验证结果。
+```
+
+**首次安装也可以直接用终端。** 使用支持 [gh skill install](https://cli.github.com/manual/gh_skill_install) 的 GitHub CLI，按当前客户端复制一条命令。已有旧版请用上面的提示词或查看[升级说明](INSTALL.md#已有旧版)。
+
+**Cursor**
+
+```sh
+gh skill install wangxiusen/product-cad product-cad --agent cursor --scope user
+```
+
+**Claude Code**
+
+```sh
+gh skill install wangxiusen/product-cad product-cad --agent claude-code --scope user
+```
+
+**Codex**
+
+```sh
+gh skill install wangxiusen/product-cad product-cad --agent codex --scope user
+```
+
+新开对话，在 Cursor 的 Agent 中用 `/` 搜索，在 Claude Code 输入 `/product-cad`，在 Codex 输入 `$product-cad`。
+
+[其他平台与安装检查](INSTALL.md) · [提示词示例](skills/product-cad/references/prompts.md) · [主技能](skills/product-cad/SKILL.md) · [版本记录](https://github.com/wangxiusen/product-cad/releases)
 
 ## 第一次使用
 
@@ -29,30 +63,6 @@
 - [项目记录](skills/product-cad/references/project.md)跟踪版本、固定特征、待定项和下一步。交接时可登记文件摘要，续做时检查主图和工程文件有无换版。
 - [工艺与评审](skills/product-cad/references/production.md)按实际功能选择检查项。素面件不补标识，有电路板再核对安装空间。用[模厂评审模板](skills/product-cad/assets/review.md)写明图号、证据、风险和待回复项，正式开模由项目及工厂责任方确认。
 
-## 安装
-
-已拿到标准包时，解压后在含 product-cad 文件夹的父目录打开终端。使用支持 [gh skill install](https://cli.github.com/manual/gh_skill_install) 的 GitHub CLI。下例选择 Claude Code，Cursor 和 Codex 分别将目标改为 cursor 和 codex。
-
-```sh
-gh skill install ./product-cad product-cad --from-local --agent claude-code --scope user
-```
-
-公开版本可从 GitHub 直接安装，先核对[已发布版本](https://github.com/wangxiusen/product-cad/releases)。按需选择一条。
-
-```sh
-gh skill install wangxiusen/product-cad product-cad --agent cursor --scope user
-gh skill install wangxiusen/product-cad product-cad --agent claude-code --scope user
-gh skill install wangxiusen/product-cad product-cad --agent codex --scope user
-```
-
-| 发布附件 | 用途 |
-|---|---|
-| [product-cad.zip](https://github.com/wangxiusen/product-cad/releases/latest/download/product-cad.zip) | 含完整技能文件夹，适合本机安装或 Claude 个人技能上传 |
-| [product-cad-skill.zip](https://github.com/wangxiusen/product-cad/releases/latest/download/product-cad-skill.zip) | 解压后根层为 SKILL.md |
-| [product-cad-chatgpt.zip](https://github.com/wangxiusen/product-cad/releases/latest/download/product-cad-chatgpt.zip) | 有插件 ZIP 上传入口的 ChatGPT 工作区 |
-
-[安装指南](INSTALL.md)还包括多端批量命令、Windows 写法、Gemini CLI、GitHub Copilot、OpenCode、TRAE、Kimi、豆包工作和 WorkBuddy 的使用入口。无需向本仓库上传产品资料。
-
 ## 试一次改尺寸
 
 本地预览需要 [Blender](https://www.blender.org/download/)，生成和检查 CAD 需要 [FreeCAD](https://www.freecad.org/downloads.php) 及能加载 FreeCAD、Part、Sketcher 的 Python。按任务选择安装，技能包不附带这些软件。请先审阅代码，只在新工作目录中授权运行。内置脚本不需要云端密钥。
@@ -78,8 +88,8 @@ gh skill install wangxiusen/product-cad product-cad --agent codex --scope user
 
 脚本提供一个可运行的把手示例和通用 STEP 检查工具。其他产品由助手依照图片与约束另写建模脚本。单张图无法唯一确定背面、内部结构或制造公差。需要原生 SOLIDWORKS 特征树时，请单独约定重建和实机验证。STEP 交付不代表已完成开模评审。
 
-## 发布包
+## 维护者打包
 
-使用 Python 3 运行 `python3 tools/package.py`，在 dist 生成三个 ZIP 和 SHA256SUMS.txt。安装前可核对 [SHA-256 校验值](https://github.com/wangxiusen/product-cad/releases/latest/download/SHA256SUMS.txt)。ZIP 手动导入后，更新时请重新安装新版本。
+使用 Python 3 运行 `python3 tools/package.py`，在 dist 生成三个 ZIP 和 SHA256SUMS.txt。可核对 [SHA-256 校验值](https://github.com/wangxiusen/product-cad/releases/latest/download/SHA256SUMS.txt)。
 
 [MIT 许可证](LICENSE) · Copyright © 2026 wangxiusen
