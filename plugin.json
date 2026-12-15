@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "product-cad",
-  "version": "1.1.0",
-  "description": "从产品参考图规划多视图、分件、参数化建模与 STEP 检查。可生成 Blender 和 FreeCAD 脚本，实际建模需要相应软件。"
+  "version": "2.0.0",
+  "description": "一句话设计实物产品，也能从照片或旧工程续做。按需生成概念图、多视角参考、Blender 模型、CAD 实体、图纸、工艺建议与开模评审资料。实际出图与建模取决于可用工具。"
 }

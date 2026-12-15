@@ -1,40 +1,57 @@
-# Product CAD · 从一张产品图到分件实体
+# Product CAD 2.0 · 一句话开始产品设计
 
-让能执行本地脚本的 AI 助手用 **Blender 核对外观**、用 **FreeCAD 建立可修改的零件**，再检查交给 SOLIDWORKS 的 STEP。从效果图转 CAD 时，助手默认会把外观、关键尺寸和分件建议放在一起，等你确认后再建实体。
+用一个 `product-cad` 入口完成产品设计、参考图复刻、Blender 建模、CAD 实体与开模前评审。可以从文字开始，也可以拿一张图、现有模型或上次通过的版本继续。目标明确时直达所需模块，目标不清时由助手推荐。
 
-[下载技能包](https://github.com/wangxiusen/product-cad/releases/latest/download/product-cad.zip)　·　[下载 ChatGPT 插件包](https://github.com/wangxiusen/product-cad/releases/latest/download/product-cad-chatgpt.zip)　·　[查看提示词](skills/product-cad/references/prompts.md)　·　[查看发布记录](https://github.com/wangxiusen/product-cad/releases)
+[多平台安装指南](INSTALL.md) · [查看可复制的提示词](skills/product-cad/references/prompts.md) · [主技能](skills/product-cad/SKILL.md) · [版本与下载](https://github.com/wangxiusen/product-cad/releases)
 
-> **第一次使用**　先让助手做下方的把手示例。能保存并重新读取文件后，再用自己的产品图开始。脚本在本地运行，图片和图纸不用提交到这个仓库。
+## 第一次使用
 
-## 选一个安装入口
+> 用 product-cad 帮我设计一款桌面音箱，圆角机身，右侧只有一个旋钮。先给我一张设计主图，确认后再做 Blender 模型。
 
-| 使用环境 | 安装方法 | 怎么调用 |
-| --- | --- | --- |
-| Cursor | 运行下方命令，或解压 [技能包](https://github.com/wangxiusen/product-cad/releases/latest/download/product-cad.zip) 到项目的 `.agents/skills/` | 在 Agent 输入 `/` 搜索 `product-cad` |
-| 本机 Codex | 运行下方命令，或将同一技能文件夹放在项目的 `.agents/skills/` | 输入 `$product-cad` 加需求 |
-| ChatGPT 网页 | 如果网页有 **Plugins → Add ZIP file**，上传 [ChatGPT 插件包](https://github.com/wangxiusen/product-cad/releases/latest/download/product-cad-chatgpt.zip)。工作区可能要求管理员权限 | 在插件或技能列表选择 Product CAD |
-| 豆包工作 PC 端 | [下载技能包](https://github.com/wangxiusen/product-cad/releases/latest/download/product-cad.zip) 并解压。在「插件·技能·伙伴 → 技能 → 添加 → 上传技能」选择含 SKILL.md 的 product-cad 文件夹 | 新工作任务输入 `/` 或 `@` 搜索 |
-| WorkBuddy 桌面端 | 下载 [技能包](https://github.com/wangxiusen/product-cad/releases/latest/download/product-cad.zip)，在「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」选择 ZIP，在「已安装」确认启用 | 在本地任务点名使用 product-cad |
+没有图片也能开始。方向明确时默认先做一张。选定方案后，可以要求补 AI 参考视图，或直接建模并用同一机位对照。用此前稿件继续时附上版本目录或已选稿，告诉助手哪一处需要改变。
 
-如果上传器要求压缩包打开后直接看到 `SKILL.md`，用 [平铺技能包](https://github.com/wangxiusen/product-cad/releases/latest/download/product-cad-skill.zip)。如果是 ChatGPT 的插件上传入口，请保留含 `plugin.json` 的插件包。GitHub 自动生成的 Source code 包包含整个仓库，适合查看源码。
+| 选择 | 可以直接这样说 |
+|---|---|
+| A 创意主图 | 设计一个单手开合的桌面收纳盒，先看两种设计方向。 |
+| B AI 多角度参考 | 以这张图为准，生成背面和右侧参考图，未知处标出来。 |
+| C Blender 模型与同模视图 | 做可改材质和造型的三维模型，用同一个模型拍各个角度。 |
+| D CAD 实体与图纸 | 按通过的方案做可改尺寸的实体、STEP 和图纸，剖切核对凹字。 |
+| E 选材与工艺 | 比较打样与量产工艺，说明哪些标准还要核实。 |
+| F 开模前评审 | 只读评审这份 STEP，把证据、风险和需工厂回复的事项写入需求书。 |
+| G 全流程 | 从创意做到开模前评审，请在关键阶段让我确认。 |
 
-**没有上传入口怎么办？** 普通豆包聊天、手机端或受限的 ChatGPT 工作区可复制下面的提示词，配合 [工作流程](skills/product-cad/SKILL.md) 使用。仅聊天的环境可以做分件分析、写脚本和检查清单，能否生成实际文件取决于运行环境。安装技能不会自动连接你的电脑。
+不必记字母。AI 参考图用来选造型，严格的多视图从同一个模型渲染，工程投影取自确认的 CAD。旧版项目按原来的选项含义续做。
 
-### Cursor 或 Codex 一条命令
+## 统一入口如何衔接
 
-使用带有 `gh skill install` 的 [GitHub CLI](https://cli.github.com/manual/gh_skill_install) 并完成登录。在终端按需要任选一条。
+- [概念设计](skills/product-cad/references/concept.md)从用途提炼造型，配合[多视图](skills/product-cad/references/multiview.md)复用同一张主图。只有已启用相应工具的环境才可真正生图。无工具时交代未执行项，提供填好的提示词。
+- [同模渲染](skills/product-cad/references/blender.md)和[工程检查](skills/product-cad/references/build-and-check.md)共用关键尺寸。默认先确认设计方向，转 CAD 前集中核对同模外观、尺寸和分件，进入完整评审前确认结构版。已确认部分直接复用。
+- [项目记录](skills/product-cad/references/project.md)跟踪版本、固定特征、待定项和下一步。交接时可登记文件摘要，续做时检查主图和工程文件有无换版。
+- [工艺与评审](skills/product-cad/references/production.md)按实际功能选择检查项。素面件不补标识，有电路板再核对安装空间。用[模厂评审模板](skills/product-cad/assets/review.md)写明图号、证据、风险和待回复项，正式开模由项目及工厂责任方确认。
 
-```bash
-gh skill install wangxiusen/product-cad product-cad --agent cursor --scope user
+## 安装
+
+已拿到标准包时，解压后在含 product-cad 文件夹的父目录打开终端。使用支持 [gh skill install](https://cli.github.com/manual/gh_skill_install) 的 GitHub CLI。下例选择 Claude Code，Cursor 和 Codex 分别将目标改为 cursor 和 codex。
+
+```sh
+gh skill install ./product-cad product-cad --from-local --agent claude-code --scope user
 ```
 
-```bash
+公开版本可从 GitHub 直接安装，先核对[已发布版本](https://github.com/wangxiusen/product-cad/releases)。按需选择一条。
+
+```sh
+gh skill install wangxiusen/product-cad product-cad --agent cursor --scope user
+gh skill install wangxiusen/product-cad product-cad --agent claude-code --scope user
 gh skill install wangxiusen/product-cad product-cad --agent codex --scope user
 ```
 
-只想在当前 Git 项目使用时，切到项目目录，将 `--scope user` 改成 `--scope project`。如果两个客户端已经能看到同一份技能，安装一次即可。若没有 gh 命令，手动安装后确认路径为 `.agents/skills/product-cad/SKILL.md`，同时保留同级的 agents、assets、references 和 scripts。重新打开对话查看。
+| 发布附件 | 用途 |
+|---|---|
+| [product-cad.zip](https://github.com/wangxiusen/product-cad/releases/latest/download/product-cad.zip) | 含完整技能文件夹，适合本机安装或 Claude 个人技能上传 |
+| [product-cad-skill.zip](https://github.com/wangxiusen/product-cad/releases/latest/download/product-cad-skill.zip) | 解压后根层为 SKILL.md |
+| [product-cad-chatgpt.zip](https://github.com/wangxiusen/product-cad/releases/latest/download/product-cad-chatgpt.zip) | 有插件 ZIP 上传入口的 ChatGPT 工作区 |
 
-参考官方说明 · [Cursor](https://cursor.com/docs/skills) · [Codex](https://developers.openai.com/codex/skills/) · [ChatGPT 插件](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) · [ChatGPT 技能](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) · [豆包工作](https://www.doubao.com/work/docs/zh-cn/articles/081010973544-skills) · [WorkBuddy](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
+[安装指南](INSTALL.md)还包括多端批量命令、Windows 写法、Gemini CLI、GitHub Copilot、OpenCode、TRAE、Kimi、豆包工作和 WorkBuddy 的使用入口。无需向本仓库上传产品资料。
 
 ## 试一次改尺寸
 

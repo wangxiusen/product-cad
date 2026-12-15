@@ -7,8 +7,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / 'skills' / 'product-cad'
 DIST = ROOT / 'dist'
 FILES = (
-    'SKILL.md', 'agents/openai.yaml', 'references/build-and-check.md',
-    'references/prompts.md', 'assets/handle/design.json', 'assets/handle/handle_profile.py',
+    'SKILL.md', 'agents/openai.yaml',
+    'references/concept.md', 'references/multiview.md', 'references/blender.md',
+    'references/build-and-check.md', 'references/project.md',
+    'references/prompts.md', 'references/production.md',
+    'assets/review.md', 'assets/project.json', 'scripts/check_project.py',
+    'assets/handle/design.json', 'assets/handle/handle_profile.py',
     'assets/handle/make_blender.py', 'assets/handle/make_cad.py', 'scripts/check_step.py',
 )
 

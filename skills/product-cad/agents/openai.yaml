@@ -1,4 +1,4 @@
 interface:
-  display_name: "产品图转 Blender 与工程 CAD"
-  short_description: "从产品图片到多角度外观核对、可编辑的分件实体和工程图，支持共用尺寸与改版验证"
-  default_prompt: "用 $product-cad 按产品图做同一模型的多角度预览，把外观、关键尺寸和分件建议一起给我核对，标明推定项，等我确认后再做 CAD。"
+  display_name: "Product CAD · 从创意到开模评审"
+  short_description: "文字生产品设计图、AI 多视图、Blender 建模、CAD 实体、工艺推荐与开模前评审"
+  default_prompt: "用 $product-cad 帮我设计或复刻一款产品。先看我提供的想法、图片或模型，目标不清时推荐合适的交付方式。"
